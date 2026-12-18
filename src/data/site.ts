@@ -36,8 +36,12 @@ export const site = {
    * { title: { kk: "...", ru: "..." }, url: "https://drive.google.com/..." }
    */
   documents: [] as { title: { kk: string; ru: string }; url: string }[],
-  /** Google Drive папкасының сілтемесі (бар болса). */
-  documentsDriveUrl: null as string | null,
+  /**
+   * Құжаттар папкасының сілтемесі (Облако Mail.ru). «Құжаттарды қарау» батырмасы осыны жаңа қойындыда ашады.
+   * 2026-12-18 тексерілді: папка («Документы (Smart Korkem)») әзірге бос, сондықтан `documents` тізімі бос қалды.
+   * Папкаға файлдар жүктелгенде, оларды жоғарыдағы `documents` тізіміне қосуға болады — сонда жеке карточкалар шығады.
+   */
+  documentsDriveUrl: "https://cloud.mail.ru/public/d7gZ/q2mf37T32" as string | null,
 } as const;
 
 export type SectionId =

@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowUpRight, FileText, FolderOpen, Phone } from "lucide-react";
+import { ArrowUpRight, Cloud, FileText, FolderOpen, Phone } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { site } from "@/data/site";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
-import { Sparkle } from "./Decor";
+import { Sparkle, StarShape } from "./Decor";
 import { ButtonLink } from "@/components/ui/Button";
 
 /**
@@ -40,6 +40,8 @@ export function Documents() {
             </ButtonLink>
           </div>
         </Reveal>
+      ) : docs.length === 0 && drive ? (
+        <FolderCard url={drive} />
       ) : (
         <div className="mx-auto mt-7 max-w-[860px] lg:mt-8">
           {docs.length > 0 ? (
@@ -67,7 +69,7 @@ export function Documents() {
           ) : null}
           {drive ? (
             <Reveal className="mt-6 flex justify-center">
-              <ButtonLink href={drive} external icon={<FolderOpen className="h-5 w-5" />}>
+              <ButtonLink href={drive} external icon={<FolderOpen className="h-5 w-5" />} aria-label={`${t.documents.drive} — ${t.documents.folderHint}`}>
                 {t.documents.drive}
               </ButtonLink>
             </Reveal>
@@ -75,5 +77,67 @@ export function Documents() {
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * Папка сілтемесі бар, бірақ жеке құжаттар тізімі әлі жоқ кезде көрсетілетін карточка.
+ * Desktop: көлденең (сурет — мәтін — батырма); Mobile: тік, ортада, батырма толық енде.
+ */
+function FolderCard({ url }: { url: string }) {
+  const { t } = useLang();
+  const label = `${t.documents.drive} — ${t.documents.folderHint}`;
+  return (
+    <Reveal className="relative mx-auto mt-7 max-w-[860px] lg:mt-9">
+      <div className="card-soft relative overflow-hidden rounded-[36px_36px_36px_14px] bg-gradient-to-br from-white via-white to-pink-soft px-5 py-7 text-center lg:flex lg:items-center lg:gap-8 lg:rounded-[52px_52px_52px_20px] lg:px-10 lg:py-9 lg:text-left">
+        <Sparkle className="animate-twinkle absolute top-5 right-6 h-4 w-4 text-pink lg:top-6 lg:right-8 lg:h-5 lg:w-5" />
+        <span aria-hidden="true" className="blob-c absolute -bottom-10 -left-10 h-32 w-32 bg-blue-soft/70 lg:h-40 lg:w-40" />
+
+        {/* Папка суреті: артында «қағаздар», алдында папка */}
+        <div aria-hidden="true" className="relative mx-auto h-[100px] w-[104px] shrink-0 lg:mx-0 lg:h-[118px] lg:w-[124px]">
+          <span className="absolute top-1 left-3 grid h-14 w-12 -rotate-12 place-items-start justify-center rounded-[12px] bg-white pt-2 text-pink shadow-soft ring-1 ring-pink/15 lg:h-16 lg:w-14">
+            <FileText className="h-6 w-6" strokeWidth={1.8} />
+          </span>
+          <span className="absolute top-0 right-3 grid h-14 w-12 rotate-[10deg] place-items-start justify-center rounded-[12px] bg-white pt-2 text-blue shadow-soft ring-1 ring-blue/15 lg:h-16 lg:w-14">
+            <FileText className="h-6 w-6" strokeWidth={1.8} />
+          </span>
+          <span className="blob-a absolute inset-x-1 bottom-0 grid h-[56px] place-items-center bg-gradient-to-br from-blue to-blue-deep text-white shadow-card lg:h-[70px]">
+            <FolderOpen className="h-8 w-8 lg:h-9 lg:w-9" strokeWidth={1.8} />
+          </span>
+          <StarShape className="animate-twinkle absolute -top-1 -right-2 h-4 w-4 text-sun" />
+        </div>
+
+        <div className="relative mt-5 min-w-0 flex-1 lg:mt-0">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-soft px-3 py-1 text-[12px] font-black tracking-wide text-blue">
+            <Cloud className="h-3.5 w-3.5" strokeWidth={2.4} />
+            Облако Mail.ru
+          </span>
+          <h3 className="font-display mt-2.5 text-[1.3rem] leading-tight font-black text-blue lg:text-[1.6rem]">
+            {t.documents.folderTitle}
+          </h3>
+          <p className="mx-auto mt-1.5 max-w-md text-[14.5px] leading-relaxed font-semibold text-ink-soft lg:mx-0 lg:text-[15.5px]">
+            {t.documents.folderText}
+          </p>
+        </div>
+
+        <div className="relative mt-6 flex flex-col items-center gap-2 lg:mt-0 lg:shrink-0">
+          <ButtonLink
+            href={url}
+            external
+            variant="pink"
+            size="lg"
+            aria-label={label}
+            className="w-full max-w-[320px] lg:w-auto"
+            icon={<FolderOpen className="h-5 w-5" />}
+          >
+            {t.documents.drive}
+          </ButtonLink>
+          <span className="inline-flex items-center gap-1 text-[12.5px] font-bold text-ink-soft">
+            {t.documents.folderHint}
+            <ArrowUpRight className="h-3.5 w-3.5 text-pink-deep" />
+          </span>
+        </div>
+      </div>
+    </Reveal>
   );
 }

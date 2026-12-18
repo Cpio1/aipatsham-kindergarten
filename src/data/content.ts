@@ -107,6 +107,9 @@ export type Dictionary = {
     emptyText: string;
     open: string;
     drive: string;
+    folderTitle: string;
+    folderText: string;
+    folderHint: string;
   };
   contacts: {
     eyebrow: string;
@@ -394,7 +397,10 @@ const kk: Dictionary = {
     emptyTitle: "Құжаттар жақында қосылады",
     emptyText: "Сұрақтарыңыз болса, бізге хабарласыңыз.",
     open: "Ашу",
-    drive: "Барлық құжаттар (Google Drive)",
+    drive: "Құжаттарды қарау",
+    folderTitle: "Құжаттар папкасы",
+    folderText: "Балабақшаның ресми құжаттары Облако Mail.ru бұлттық папкасында жарияланады.",
+    folderHint: "Жаңа қойындыда ашылады",
   },
   contacts: {
     eyebrow: "Байланыс",
@@ -681,7 +687,10 @@ const ru: Dictionary = {
     emptyTitle: "Документы скоро будут добавлены",
     emptyText: "Если у вас есть вопросы — свяжитесь с нами.",
     open: "Открыть",
-    drive: "Все документы (Google Drive)",
+    drive: "Смотреть документы",
+    folderTitle: "Папка с документами",
+    folderText: "Официальные документы детского сада публикуются в облачной папке Облако Mail.ru.",
+    folderHint: "Откроется в новой вкладке",
   },
   contacts: {
     eyebrow: "Контакты",
