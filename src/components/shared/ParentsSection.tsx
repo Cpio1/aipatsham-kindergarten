@@ -56,16 +56,16 @@ export function ParentsSection() {
   };
 
   return (
-    <div className="section-pad relative mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-10">
+    <div className="section-pad relative mx-auto max-w-[73.75rem] px-4 sm:px-6 lg:px-10">
       {/* ---------- Тақырып + қойындылар ---------- */}
-      <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-10">
+      <div className="a11y-stack lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-10">
         <div className="relative">
           <SectionHeading
             align="responsive"
             eyebrow={p.eyebrow}
             title={p.title}
             subtitle={p.subtitle}
-            className="lg:max-w-[460px]"
+            className="lg:max-w-[28.75rem]"
           />
         </div>
 
@@ -116,7 +116,7 @@ export function ParentsSection() {
                   <span className="min-w-0">
                     <span
                       className={cn(
-                        "block text-[13.5px] leading-tight font-black transition-colors duration-200 lg:text-[15px]",
+                        "block text-[0.84375rem] leading-tight font-black transition-colors duration-200 lg:text-[0.9375rem]",
                         active ? "text-white" : "text-ink",
                       )}
                     >
@@ -124,7 +124,7 @@ export function ParentsSection() {
                     </span>
                     <span
                       className={cn(
-                        "mt-0.5 hidden text-[12.5px] leading-tight font-bold transition-colors duration-200 xl:block",
+                        "mt-0.5 hidden text-[0.78125rem] leading-tight font-bold transition-colors duration-200 xl:block",
                         active ? "text-white/80" : "text-ink-soft",
                       )}
                     >
@@ -169,7 +169,7 @@ export function ParentsSection() {
                     <h3 className="font-display text-[1.25rem] leading-tight font-black text-blue lg:shrink-0 lg:text-[1.5rem]">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-[14px] leading-snug font-semibold text-pretty text-ink-soft lg:mt-0 lg:max-w-[520px] lg:text-[14.5px]">
+                    <p className="mt-1 text-[0.875rem] leading-snug font-semibold text-pretty text-ink-soft lg:mt-0 lg:max-w-[32.5rem] lg:text-[0.90625rem]">
                       {intro}
                     </p>
                   </div>
@@ -206,11 +206,11 @@ function AdaptationPanel() {
   const v = a.variants[variant];
 
   return (
-    <div className="grid gap-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10">
+    <div className="a11y-stack grid gap-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-10">
       {/* Нұсқалар */}
       <div>
         <SubTitle>{a.chooseTitle}</SubTitle>
-        <p className="mt-0.5 text-[13px] font-bold text-ink-soft">{a.chooseHint}</p>
+        <p className="mt-0.5 text-[0.8125rem] font-bold text-ink-soft">{a.chooseHint}</p>
 
         <div role="group" aria-label={a.chooseTitle} className="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
           {a.variants.map((item, i) => {
@@ -239,7 +239,7 @@ function AdaptationPanel() {
                 >
                   <Icon className="h-5 w-5 lg:h-[22px] lg:w-[22px]" strokeWidth={1.9} />
                 </span>
-                <span className="text-[12.5px] leading-tight font-black sm:text-[13.5px]">{item.name}</span>
+                <span className="text-[0.78125rem] leading-tight font-black sm:text-[0.84375rem]">{item.name}</span>
               </button>
             );
           })}
@@ -259,15 +259,15 @@ function AdaptationPanel() {
           >
             <Sparkle className="animate-twinkle absolute top-4 right-4 h-3.5 w-3.5 text-rose/50" />
             <div key={variant} className="animate-panel-in">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[12.5px] font-black text-blue shadow-soft">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[0.78125rem] font-black text-blue shadow-soft">
                 <Clock className="h-3.5 w-3.5" strokeWidth={2.4} />
                 {v.duration}
               </span>
-              <p className="mt-3 text-[14.5px] leading-relaxed font-semibold text-ink">{v.text}</p>
-              <p className="mt-3 text-[13px] font-black tracking-wide text-pink-deep uppercase">{a.tipsTitle}</p>
+              <p className="mt-3 text-[0.90625rem] leading-relaxed font-semibold text-ink">{v.text}</p>
+              <p className="mt-3 text-[0.8125rem] font-black tracking-wide text-pink-deep uppercase">{a.tipsTitle}</p>
               <ul className="mt-2 grid gap-2">
                 {v.tips.map((tip) => (
-                  <li key={tip} className="flex items-start gap-2.5 text-[14px] leading-snug font-semibold text-ink-soft">
+                  <li key={tip} className="flex items-start gap-2.5 text-[0.875rem] leading-snug font-semibold text-ink-soft">
                     <span className="mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white text-pink-deep shadow-soft">
                       <Check className="h-3 w-3" strokeWidth={3.2} />
                     </span>
@@ -279,7 +279,7 @@ function AdaptationPanel() {
           </div>
         </div>
 
-        <p className="mt-3 flex items-start gap-2 text-[13px] leading-snug font-bold text-ink-soft">
+        <p className="mt-3 flex items-start gap-2 text-[0.8125rem] leading-snug font-bold text-ink-soft">
           <Info className="mt-px h-4 w-4 shrink-0 text-blue" />
           {a.note}
         </p>
@@ -313,13 +313,13 @@ function AdaptationPanel() {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "drop-shape grid h-8 w-8 shrink-0 place-items-center text-[13px] font-black transition-colors duration-300",
+                        "drop-shape grid h-8 w-8 shrink-0 place-items-center text-[0.8125rem] font-black transition-colors duration-300",
                         isOpen ? "bg-pink-deep text-white" : "bg-pink-soft text-pink-deep",
                       )}
                     >
                       {i + 1}
                     </span>
-                    <span className="flex-1 text-[14.5px] leading-snug font-extrabold text-ink lg:text-[15px]">{g.title}</span>
+                    <span className="flex-1 text-[0.90625rem] leading-snug font-extrabold text-ink lg:text-[0.9375rem]">{g.title}</span>
                     <ChevronDown
                       aria-hidden="true"
                       className={cn("h-5 w-5 shrink-0 text-blue transition-transform duration-300", isOpen && "rotate-180")}
@@ -339,7 +339,7 @@ function AdaptationPanel() {
                   <div className="overflow-hidden">
                     <ul className="grid gap-1.5 pr-4 pb-3.5 pl-[3.25rem] sm:pl-14">
                       {g.points.map((pt) => (
-                        <li key={pt} className="relative text-[14px] leading-snug font-semibold text-ink-soft">
+                        <li key={pt} className="relative text-[0.875rem] leading-snug font-semibold text-ink-soft">
                           <span aria-hidden="true" className="absolute top-[7px] -left-3.5 h-1.5 w-1.5 rounded-full bg-rose/70" />
                           {pt}
                         </li>
@@ -411,14 +411,14 @@ function LeaveHomePanel() {
               </span>
               <div className="min-w-0 lg:mt-3">
                 <h4 className="font-display text-[1.05rem] leading-tight font-black text-blue lg:text-[1.1rem]">{item.title}</h4>
-                <p className="mt-1 text-[14px] leading-snug font-semibold text-ink-soft">{item.text}</p>
+                <p className="mt-1 text-[0.875rem] leading-snug font-semibold text-ink-soft">{item.text}</p>
               </div>
             </li>
           );
         })}
       </ul>
 
-      <p className="mt-4 flex items-center gap-3 rounded-[26px_26px_26px_10px] border-2 border-dashed border-blue/20 bg-white/70 px-4 py-3 text-[14px] leading-snug font-bold text-ink-soft lg:mt-6 lg:inline-flex lg:pr-6">
+      <p className="mt-4 flex items-center gap-3 rounded-[26px_26px_26px_10px] border-2 border-dashed border-blue/20 bg-white/70 px-4 py-3 text-[0.875rem] leading-snug font-bold text-ink-soft lg:mt-6 lg:inline-flex lg:pr-6">
         <span className="blob-b grid h-9 w-9 shrink-0 place-items-center bg-blush-light text-rose">
           <Heart className="h-[18px] w-[18px]" fill="currentColor" strokeWidth={1.6} />
         </span>
@@ -485,7 +485,7 @@ function DailyRulesPanel() {
               </span>
               <span
                 aria-hidden="true"
-                className="absolute -top-1.5 -right-1.5 grid h-6 w-6 place-items-center rounded-full bg-white text-[12px] font-black text-blue shadow-soft"
+                className="absolute -top-1.5 -right-1.5 grid h-6 w-6 place-items-center rounded-full bg-white text-[0.75rem] font-black text-blue shadow-soft"
               >
                 {i + 1}
               </span>
@@ -493,7 +493,7 @@ function DailyRulesPanel() {
 
             <div className="min-w-0 pb-1 sm:mt-3">
               <h4 className="font-display text-[1.05rem] leading-tight font-black text-blue lg:text-[1.15rem]">{item.title}</h4>
-              <p className="mt-1 text-[14px] leading-snug font-semibold text-ink-soft lg:text-[14.5px]">{item.text}</p>
+              <p className="mt-1 text-[0.875rem] leading-snug font-semibold text-ink-soft lg:text-[0.90625rem]">{item.text}</p>
             </div>
           </li>
         );

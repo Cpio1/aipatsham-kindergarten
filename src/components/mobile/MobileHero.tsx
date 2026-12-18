@@ -48,7 +48,7 @@ export function MobileHero({ image }: { image: SiteImage | null }) {
   const { t } = useLang();
 
   return (
-    <div className="relative overflow-hidden lg:hidden" style={{ backgroundImage: skyGradient }}>
+    <div className="a11y-mobile relative overflow-hidden lg:hidden" style={{ backgroundImage: skyGradient }}>
       <MobileHeroSky />
 
       <div className="relative mx-auto max-w-xl px-4 pt-[80px] pb-4 sm:px-6 sm:pt-[92px]">
@@ -58,7 +58,7 @@ export function MobileHero({ image }: { image: SiteImage | null }) {
           transition={{ duration: 0.6, ease }}
           className="text-center"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[12.5px] font-extrabold text-blue shadow-soft">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[0.78125rem] font-extrabold text-blue shadow-soft">
             <Sparkles className="h-3.5 w-3.5 text-pink-deep" />
             {t.hero.badge}
           </span>
@@ -77,7 +77,7 @@ export function MobileHero({ image }: { image: SiteImage | null }) {
           initial={{ opacity: 0, scale: 0.94, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.15, ease }}
-          className="relative mx-auto mt-6 max-w-[420px] px-2"
+          className="relative mx-auto mt-6 max-w-[26.25rem] px-2"
         >
           <div aria-hidden="true" className="blob-c absolute inset-x-0 top-3 bottom-8 rotate-[-4deg] bg-pink/75" />
           <PhotoFrame
@@ -89,7 +89,7 @@ export function MobileHero({ image }: { image: SiteImage | null }) {
             className="relative aspect-[8/7] rounded-[44px_44px_44px_120px] shadow-[0_28px_50px_-26px_rgb(43_95_232/0.6)] ring-[6px] ring-white"
           />
           <StarShape className="animate-twinkle absolute -top-2 right-3 h-6 w-6 text-sun" />
-          <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[12.5px] font-extrabold text-ink shadow-soft">
+          <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[0.78125rem] font-extrabold text-ink shadow-soft">
             <Clock className="h-3.5 w-3.5 text-blue" />
             {t.hero.hoursLabel} {site.hours.open}–{site.hours.close}
           </span>
@@ -108,8 +108,8 @@ export function MobileHero({ image }: { image: SiteImage | null }) {
                   <span className={cn("grid h-8 w-8 place-items-center rounded-xl", statTone[i])}>
                     <Icon className="h-4 w-4" />
                   </span>
-                  <span className="font-display mt-1 text-[20px] leading-none font-black text-blue">{s.value}</span>
-                  <span className="mt-1 text-[11.5px] leading-tight font-bold text-ink-soft">{s.label}</span>
+                  <span className="font-display mt-1 text-[1.25rem] leading-none font-black text-blue">{s.value}</span>
+                  <span className="mt-1 text-[0.71875rem] leading-tight font-bold text-ink-soft">{s.label}</span>
                 </m.li>
               );
             })}
@@ -121,7 +121,7 @@ export function MobileHero({ image }: { image: SiteImage | null }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3, ease }}
         >
-          <p className="mx-auto mt-5 max-w-[28rem] text-center text-[15px] leading-relaxed font-semibold text-ink-soft">
+          <p className="mx-auto mt-5 max-w-[28rem] text-center text-[0.9375rem] leading-relaxed font-semibold text-ink-soft">
             {t.hero.description}
           </p>
           <div className="mx-auto mt-5 grid max-w-[28rem] gap-2.5 min-[420px]:grid-cols-[1.25fr_1fr]">

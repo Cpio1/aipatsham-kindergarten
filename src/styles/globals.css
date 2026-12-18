@@ -2,6 +2,12 @@
 
 /* ---------- Дизайн токендері (тек ашық тақырып) ---------- */
 @theme {
+  /*
+   * Аралықтар px-пен бекітілген (әдепкі 0.25rem = 4px-пен бірдей), ал мәтін өлшемдері rem-де.
+   * Сондықтан «Нашар көретіндерге» режимінде <html> қаріп өлшемін үлкейткенде
+   * тек мәтін үлкейеді — шегіністер мен иконкалар өзгермейді, орналасу бұзылмайды.
+   */
+  --spacing: 4px;
   --color-blue: #2b5fe8;
   --color-blue-deep: #1e46c8;
   --color-blue-soft: #e3efff;
@@ -348,4 +354,138 @@ section[id] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+
+/* =====================================================================
+ * Нашар көретіндерге арналған нұсқа (src/lib/a11y.tsx, AccessibilityPanel)
+ * Барлық ережелер тек <html data-a11y-*> атрибуттары болғанда ғана әсер етеді —
+ * стандартты режимде сайт өзгермейді.
+ * ===================================================================== */
+
+/* --- Қаріп өлшемі: 150 % / 200 % --- */
+html[data-a11y-font="150"] {
+  font-size: 150%;
+}
+html[data-a11y-font="200"] {
+  font-size: 200%;
+}
+/* Үлкен қаріпте барлық экранда бір бағанды (mobile) композициялар қолданылады — мәтін кесілмейді */
+html[data-a11y-font] {
+  --header-h: 64px;
+}
+html[data-a11y-font] .a11y-desktop {
+  display: none !important;
+}
+html[data-a11y-font] .a11y-mobile {
+  display: block !important;
+}
+html[data-a11y-font] .a11y-fab {
+  display: grid !important;
+}
+/* Ұзын жазулар жолға бөлінсін, биіктігі бекітілген батырмалар созылсын */
+html[data-a11y-font] main .whitespace-nowrap,
+html[data-a11y-font] footer .whitespace-nowrap {
+  white-space: normal !important;
+}
+html[data-a11y-font] main :is(a, button):not([class*="w-1"]):not([class*="w-9"]):not([class*="w-8"]),
+html[data-a11y-font] .a11y-panel button {
+  height: auto !important;
+  min-height: 2.75rem;
+}
+html[data-a11y-font] main :is(h1, h2, h3, h4, p, li, span, a, button) {
+  overflow-wrap: break-word;
+}
+/* Ортақ компоненттердегі көп бағанды lg-торлар үлкен қаріпте бір бағанға түседі */
+html[data-a11y-font] .a11y-stack {
+  display: block !important;
+}
+html[data-a11y-font] .a11y-stack > * + * {
+  margin-top: 1.5rem;
+}
+
+/* --- Жол аралығы --- */
+html[data-a11y-spacing="wide"] :is(main, footer, .a11y-panel) :is(p, li, span, a, button, h1, h2, h3, h4, blockquote, figcaption) {
+  line-height: 1.8 !important;
+  letter-spacing: 0.03em !important;
+  word-spacing: 0.1em;
+}
+
+/* --- Анимацияларды өшіру --- */
+html[data-a11y-motion="off"] {
+  scroll-behavior: auto;
+}
+html[data-a11y-motion="off"] *,
+html[data-a11y-motion="off"] *::before,
+html[data-a11y-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* --- Суреттерді өшіру (логотип қалады) --- */
+html[data-a11y-images="off"] :is(main, footer) :is(img, picture, video) {
+  visibility: hidden !important;
+}
+
+/* --- Ақ-қара схема --- */
+html[data-a11y-scheme="bw"] {
+  filter: grayscale(1) contrast(1.08);
+}
+
+/* --- Сарыға қара / Қараға ақ --- */
+html[data-a11y-scheme="yellow"] {
+  --a11y-bg: #fff200;
+  --a11y-fg: #000000;
+}
+html[data-a11y-scheme="dark"] {
+  --a11y-bg: #000000;
+  --a11y-fg: #ffffff;
+}
+html:is([data-a11y-scheme="yellow"], [data-a11y-scheme="dark"]),
+html:is([data-a11y-scheme="yellow"], [data-a11y-scheme="dark"]) body {
+  background: var(--a11y-bg) !important;
+  color: var(--a11y-fg) !important;
+}
+html:is([data-a11y-scheme="yellow"], [data-a11y-scheme="dark"]) body *:not(svg *):not(img) {
+  background-color: var(--a11y-bg) !important;
+  background-image: none !important;
+  color: var(--a11y-fg) !important;
+  border-color: var(--a11y-fg) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  --tw-ring-color: var(--a11y-fg) !important;
+  --tw-shadow: 0 0 #0000 !important;
+  backdrop-filter: none !important;
+}
+/* Декор (бұлттар, жұлдыздар, толқындар, фон дақтары) — оқуға кедергі болмасын */
+html:is([data-a11y-scheme="yellow"], [data-a11y-scheme="dark"]) :is(.pointer-events-none[aria-hidden="true"], svg.pointer-events-none, .a11y-decor) {
+  display: none !important;
+}
+/* Карточкалар мен панельдер — анық жиекпен */
+html:is([data-a11y-scheme="yellow"], [data-a11y-scheme="dark"]) :is(.card-soft, figure, article, [role="tabpanel"], [role="tablist"], .a11y-panel) {
+  outline: 2px solid var(--a11y-fg);
+  outline-offset: -2px;
+}
+/* Сілтемелер мен батырмалар — керісінше түспен, ALTYN URPAQ-тағыдай */
+html:is([data-a11y-scheme="yellow"], [data-a11y-scheme="dark"]) body :is(a, button) {
+  background-color: var(--a11y-fg) !important;
+  color: var(--a11y-bg) !important;
+  border: 2px solid var(--a11y-fg) !important;
+}
+html:is([data-a11y-scheme="yellow"], [data-a11y-scheme="dark"]) body :is(a, button) *:not(svg *):not(img) {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+/* Белсенді таңдау — жиегі қалың, ішкі түсі фонмен */
+html:is([data-a11y-scheme="yellow"], [data-a11y-scheme="dark"]) body :is([aria-pressed="true"], [aria-selected="true"], [aria-current="true"], [aria-expanded="true"]) {
+  background-color: var(--a11y-bg) !important;
+  color: var(--a11y-fg) !important;
+  outline: 3px solid var(--a11y-fg) !important;
+  outline-offset: 2px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+html:is([data-a11y-scheme="yellow"], [data-a11y-scheme="dark"]) :focus-visible {
+  outline: 4px solid var(--a11y-fg) !important;
+  outline-offset: 3px !important;
 }

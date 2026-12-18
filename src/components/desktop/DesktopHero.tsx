@@ -87,17 +87,17 @@ export function DesktopHero({ image }: { image: SiteImage | null }) {
   const { t } = useLang();
 
   return (
-    <div className="relative hidden overflow-hidden lg:block" style={{ backgroundImage: skyGradient }}>
+    <div className="a11y-desktop relative hidden overflow-hidden lg:block" style={{ backgroundImage: skyGradient }}>
       <DesktopHeroSky />
 
-      <div className="relative mx-auto grid max-w-[1320px] grid-cols-[1.05fr_0.95fr] items-center gap-10 px-6 pt-[100px] pb-6 xl:gap-14 xl:px-10 xl:pt-[112px] xl:pb-8">
+      <div className="relative mx-auto grid max-w-[82.5rem] grid-cols-[1.05fr_0.95fr] items-center gap-10 px-6 pt-[100px] pb-6 xl:gap-14 xl:px-10 xl:pt-[112px] xl:pb-8">
         {/* Мәтін */}
         <div className="relative z-10">
           <m.span
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
-            className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-extrabold text-blue shadow-soft"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[0.8125rem] font-extrabold text-blue shadow-soft"
           >
             <Sparkles className="h-4 w-4 text-pink-deep" />
             {t.hero.badge}
@@ -119,7 +119,7 @@ export function DesktopHero({ image }: { image: SiteImage | null }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.18, ease }}
-            className="mt-4 max-w-[540px] text-[1.2rem] leading-snug font-extrabold text-balance text-pink-deep xl:text-[1.35rem]"
+            className="mt-4 max-w-[33.75rem] text-[1.2rem] leading-snug font-extrabold text-balance text-pink-deep xl:text-[1.35rem]"
           >
             {t.hero.subtitle}
           </m.p>
@@ -127,7 +127,7 @@ export function DesktopHero({ image }: { image: SiteImage | null }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.26, ease }}
-            className="mt-3 max-w-[520px] text-[15.5px] leading-relaxed font-semibold text-ink-soft xl:text-[16.5px]"
+            className="mt-3 max-w-[32.5rem] text-[0.96875rem] leading-relaxed font-semibold text-ink-soft xl:text-[1.03125rem]"
           >
             {t.hero.description}
           </m.p>
@@ -154,7 +154,7 @@ export function DesktopHero({ image }: { image: SiteImage | null }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.5 }}
-            className="mt-5 inline-flex items-center gap-2 text-[14px] font-bold text-ink-soft"
+            className="mt-5 inline-flex items-center gap-2 text-[0.875rem] font-bold text-ink-soft"
           >
             <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-blue shadow-soft">
               <Clock className="h-4 w-4" />
@@ -164,7 +164,7 @@ export function DesktopHero({ image }: { image: SiteImage | null }) {
         </div>
 
         {/* Фото композициясы */}
-        <div className="relative mx-auto w-full max-w-[360px] xl:max-w-[440px]">
+        <div className="relative mx-auto w-full max-w-[22.5rem] xl:max-w-[27.5rem]">
           <m.div
             initial={{ opacity: 0, scale: 0.9, rotate: -4 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -208,8 +208,8 @@ export function DesktopHero({ image }: { image: SiteImage | null }) {
                     <Icon className="h-4.5 w-4.5" />
                   </span>
                   <span className="leading-tight">
-                    <span className="font-display block text-[18px] font-black text-blue">{s.value}</span>
-                    <span className="block text-[12px] font-bold text-ink-soft">{s.label}</span>
+                    <span className="font-display block text-[1.125rem] font-black text-blue">{s.value}</span>
+                    <span className="block text-[0.75rem] font-bold text-ink-soft">{s.label}</span>
                   </span>
                 </div>
               </m.div>

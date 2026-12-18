@@ -29,7 +29,7 @@ export function SectionHeading({
       {eyebrow ? (
         <span
           className={cn(
-            "inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[12.5px] font-extrabold tracking-wide uppercase shadow-[0_6px_16px_-10px_rgb(233_30_120/0.45)] ring-1 backdrop-blur",
+            "inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[0.78125rem] font-extrabold tracking-wide uppercase shadow-[0_6px_16px_-10px_rgb(233_30_120/0.45)] ring-1 backdrop-blur",
             tone === "blue" ? "bg-white/85 text-pink-deep ring-blush" : "bg-white/85 text-blue ring-sky-light",
           )}
         >
@@ -47,7 +47,7 @@ export function SectionHeading({
         )}
       />
       {subtitle ? (
-        <p className="mt-3 text-[15px] leading-relaxed font-semibold text-pretty text-ink-soft lg:text-[16.5px]">
+        <p className="mt-3 text-[0.9375rem] leading-relaxed font-semibold text-pretty text-ink-soft lg:text-[1.03125rem]">
           {subtitle}
         </p>
       ) : null}

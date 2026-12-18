@@ -13,9 +13,9 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: "h-10 px-4 text-[14px] gap-2",
-  md: "h-12 px-6 text-[15px] gap-2.5",
-  lg: "h-14 px-7 text-[16px] gap-3",
+  sm: "h-10 px-4 text-[0.875rem] gap-2",
+  md: "h-12 px-6 text-[0.9375rem] gap-2.5",
+  lg: "h-14 px-7 text-[1rem] gap-3",
 };
 
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {

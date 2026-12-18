@@ -51,8 +51,8 @@ export function Logo({
         <span className={cn("font-display font-black tracking-tight whitespace-nowrap text-blue", textClassName ?? "text-[1.3rem]")}>
           Smart <span className="text-pink-deep">Korkem</span>
         </span>
-        {suffix ? <span className="mt-1 font-display text-[15px] font-black text-ink">{suffix}</span> : null}
-        {legal ? <span className="mt-1 truncate text-[11px] font-bold text-ink-soft">{legal}</span> : null}
+        {suffix ? <span className="mt-1 font-display text-[0.9375rem] font-black text-ink">{suffix}</span> : null}
+        {legal ? <span className="mt-1 truncate text-[0.6875rem] font-bold text-ink-soft">{legal}</span> : null}
       </span>
     </span>
   );

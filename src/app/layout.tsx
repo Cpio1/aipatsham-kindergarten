@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Nunito } from "next/font/google";
 import { Providers } from "@/components/shared/Providers";
+import { A11Y_BOOT_SCRIPT } from "@/lib/a11yBoot";
 import "@/styles/globals.css";
 
 const nunito = Nunito({
@@ -50,7 +51,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="kk" className={nunito.variable} style={{ colorScheme: "light" }}>
+    // suppressHydrationWarning: data-a11y-* атрибуттарын React-тан бұрын <head>-тегі скрипт қояды
+    <html lang="kk" className={nunito.variable} style={{ colorScheme: "light" }} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: A11Y_BOOT_SCRIPT }} />
+      </head>
       <body>
         <Providers>{children}</Providers>
       </body>

@@ -28,7 +28,7 @@ export function LangSwitch({ id, className }: { id: string; className?: string }
             aria-pressed={active}
             lang={o.value}
             className={cn(
-              "relative z-10 h-8 rounded-full px-3 text-[13px] font-black tracking-wide transition-colors",
+              "relative z-10 h-8 rounded-full px-3 text-[0.8125rem] font-black tracking-wide transition-colors",
               active ? "text-white" : "text-blue/70 hover:text-blue",
             )}
           >

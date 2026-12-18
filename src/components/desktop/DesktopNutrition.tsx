@@ -20,15 +20,15 @@ export function DesktopNutrition() {
   const { t } = useLang();
 
   return (
-    <div className="relative hidden lg:block">
-      <div className="section-pad relative mx-auto max-w-[1240px] px-6 xl:px-10">
+    <div className="a11y-desktop relative hidden lg:block">
+      <div className="section-pad relative mx-auto max-w-[77.5rem] px-6 xl:px-10">
         <div className="flex items-end justify-between gap-10">
           <SectionHeading align="left" eyebrow={t.nutrition.eyebrow} title={t.nutrition.title} subtitle={t.nutrition.subtitle} />
           <Reveal scale={0.85} y={0} className="relative mr-4 shrink-0">
             <div className="card-soft blob-a grid h-32 w-32 place-items-center bg-white text-center">
               <span>
-                <span className="font-display block text-[46px] leading-none font-black text-blue">5</span>
-                <span className="mt-0.5 block max-w-[96px] text-[12.5px] leading-tight font-extrabold text-pink-deep">
+                <span className="font-display block text-[2.875rem] leading-none font-black text-blue">5</span>
+                <span className="mt-0.5 block max-w-[6rem] text-[0.78125rem] leading-tight font-extrabold text-pink-deep">
                   {t.nutrition.perDay}
                 </span>
               </span>
@@ -77,14 +77,14 @@ export function DesktopNutrition() {
                         >
                           <Icon className="h-7 w-7" strokeWidth={1.8} />
                         </span>
-                        <span className="absolute -top-2 -right-3 grid h-7 w-7 place-items-center rounded-full bg-white text-[13px] font-black text-blue shadow-soft ring-2 ring-blue-soft">
+                        <span className="absolute -top-2 -right-3 grid h-7 w-7 place-items-center rounded-full bg-white text-[0.8125rem] font-black text-blue shadow-soft ring-2 ring-blue-soft">
                           {i + 1}
                         </span>
                       </span>
                       <h3 className="font-display mt-4 text-[1.1rem] leading-tight font-black text-balance text-blue xl:text-[1.2rem]">
                         {meal.title}
                       </h3>
-                      <p className="mt-1.5 text-[13.5px] leading-snug font-semibold text-ink-soft">{meal.text}</p>
+                      <p className="mt-1.5 text-[0.84375rem] leading-snug font-semibold text-ink-soft">{meal.text}</p>
                     </div>
                   </Reveal>
                 </li>
@@ -94,7 +94,7 @@ export function DesktopNutrition() {
         </div>
 
         <Reveal className="mt-12 flex justify-center">
-          <p className="inline-flex items-center gap-2.5 rounded-full card-soft bg-white/85 px-5 py-2 text-[14px] font-bold text-ink-soft">
+          <p className="inline-flex items-center gap-2.5 rounded-full card-soft bg-white/85 px-5 py-2 text-[0.875rem] font-bold text-ink-soft">
             <Info className="h-4.5 w-4.5 text-blue" />
             {t.nutrition.note}
           </p>

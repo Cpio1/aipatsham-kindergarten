@@ -33,7 +33,7 @@ export function MobileReviews() {
   };
 
   return (
-    <div className="section-pad mx-auto max-w-xl lg:hidden">
+    <div className="a11y-mobile section-pad mx-auto max-w-xl lg:hidden">
       <div className="px-4 sm:px-6">
         <SectionHeading eyebrow={t.reviews.eyebrow} title={t.reviews.title} subtitle={t.reviews.subtitle} />
         {hasSample ? <ReviewsSampleNote className="mt-3 rounded-[18px]" /> : null}
@@ -67,7 +67,7 @@ export function MobileReviews() {
               </button>
             ))}
           </div>
-          <span className="inline-flex items-center gap-1 text-[12.5px] font-bold text-ink-soft">
+          <span className="inline-flex items-center gap-1 text-[0.78125rem] font-bold text-ink-soft">
             {t.reviews.swipeHint}
             <ChevronsRight className="h-4 w-4 text-pink-deep" />
           </span>

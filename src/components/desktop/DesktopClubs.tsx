@@ -22,7 +22,7 @@ export function DesktopClubs() {
   const { t } = useLang();
 
   return (
-    <div className="section-pad relative mx-auto hidden max-w-[1240px] px-6 lg:block xl:px-10">
+    <div className="a11y-desktop section-pad relative mx-auto hidden max-w-[77.5rem] px-6 lg:block xl:px-10">
       <SectionHeading eyebrow={t.clubs.eyebrow} title={t.clubs.title} subtitle={t.clubs.subtitle} />
 
       <ul className="mt-8 grid grid-cols-3 gap-4 xl:mt-9 xl:gap-5">
@@ -55,13 +55,13 @@ export function DesktopClubs() {
                   <Icon className="h-6 w-6 xl:h-7 xl:w-7" strokeWidth={1.8} />
                 </span>
                 <div className="relative min-w-0">
-                  <span className={cn("text-[12.5px] font-black tracking-[0.2em]", tone.num)}>
+                  <span className={cn("text-[0.78125rem] font-black tracking-[0.2em]", tone.num)}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className={cn("font-display mt-0.5 text-[1.2rem] leading-tight font-black xl:text-[1.3rem]", tone.title)}>
                     {club.title}
                   </h3>
-                  <p className={cn("mt-1.5 text-[14px] leading-snug font-semibold xl:text-[14.5px]", tone.text)}>
+                  <p className={cn("mt-1.5 text-[0.875rem] leading-snug font-semibold xl:text-[0.90625rem]", tone.text)}>
                     {club.text}
                   </p>
                 </div>

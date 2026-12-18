@@ -14,6 +14,19 @@ export type Dictionary = {
     switchLang: string;
     backToTop: string;
   };
+  a11y: {
+    button: string;
+    title: string;
+    fontSize: string;
+    scheme: string;
+    schemes: [string, string, string, string];
+    extra: string;
+    noImages: string;
+    noMotion: string;
+    wideSpacing: string;
+    reset: string;
+    close: string;
+  };
   hero: {
     titleBefore: string;
     titleAfter: string;
@@ -155,6 +168,19 @@ const kk: Dictionary = {
     closeMenu: "Мәзірді жабу",
     switchLang: "Тілді таңдау",
     backToTop: "Жоғары",
+  },
+  a11y: {
+    button: "Нашар көретіндерге арналған нұсқа",
+    title: "Нашар көретіндерге арналған нұсқа",
+    fontSize: "Қаріп өлшемі",
+    scheme: "Түс схемасы",
+    schemes: ["Стандартты", "Ақ-қара", "Сарыға қара", "Қараға ақ"],
+    extra: "Қосымша",
+    noImages: "Суреттерді өшіру",
+    noMotion: "Анимацияны өшіру",
+    wideSpacing: "Жол аралығын үлкейту",
+    reset: "Қалпына келтіру",
+    close: "Жабу",
   },
   hero: {
     titleBefore: "",
@@ -445,6 +471,19 @@ const ru: Dictionary = {
     closeMenu: "Закрыть меню",
     switchLang: "Выбор языка",
     backToTop: "Наверх",
+  },
+  a11y: {
+    button: "Версия для слабовидящих",
+    title: "Версия для слабовидящих",
+    fontSize: "Размер шрифта",
+    scheme: "Цветовая схема",
+    schemes: ["Стандартная", "Чёрно-белая", "Чёрный на жёлтом", "Белый на чёрном"],
+    extra: "Дополнительно",
+    noImages: "Отключить изображения",
+    noMotion: "Отключить анимации",
+    wideSpacing: "Увеличить межстрочный интервал",
+    reset: "Сбросить",
+    close: "Закрыть",
   },
   hero: {
     titleBefore: "Детский сад",

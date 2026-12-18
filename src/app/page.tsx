@@ -20,6 +20,7 @@ import { ParentsSection } from "@/components/shared/ParentsSection";
 import { Footer } from "@/components/shared/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { SectionBackground } from "@/components/shared/SectionBackground";
+import { ShapeDefs } from "@/components/shared/ShapeDefs";
 
 /**
  * Әр секцияның id-і біреу ғана; ішінде Desktop (lg+) және Mobile (<lg)
@@ -37,6 +38,7 @@ export default function Home() {
       >
         Мазмұнға өту
       </a>
+      <ShapeDefs />
       <DesktopHeader logo={images.logo} />
       <MobileHeader logo={images.logo} />
 

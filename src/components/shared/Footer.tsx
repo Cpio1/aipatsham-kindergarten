@@ -15,11 +15,11 @@ export function Footer({ logo, year }: { logo: SiteImage | null; year: number })
     <footer className="relative isolate">
       <SectionBackground variant="footer" />
       <div>
-        <div className="mx-auto max-w-[1320px] px-4 pt-10 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-6 sm:pb-8 lg:px-10 lg:pt-12 lg:pb-8">
+        <div className="mx-auto max-w-[82.5rem] px-4 pt-10 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-6 sm:pb-8 lg:px-10 lg:pt-12 lg:pb-8">
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr] lg:gap-10">
             <div>
               <Logo logo={logo} suffix={t.footer.brandSuffix} legal={t.footer.legal} markClassName="h-11 w-11" />
-              <p className="mt-3 max-w-sm text-[14.5px] font-semibold text-ink-soft">{t.footer.tagline}</p>
+              <p className="mt-3 max-w-sm text-[0.90625rem] font-semibold text-ink-soft">{t.footer.tagline}</p>
               <div className="mt-4 flex gap-2.5">
                 <a
                   href={site.whatsapp}
@@ -54,7 +54,7 @@ export function Footer({ logo, year }: { logo: SiteImage | null; year: number })
               <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
                 {navIds.map((id) => (
                   <li key={id}>
-                    <a href={`#${id}`} className="text-[15px] font-bold text-ink-soft transition-colors hover:text-pink-deep">
+                    <a href={`#${id}`} className="text-[0.9375rem] font-bold text-ink-soft transition-colors hover:text-pink-deep">
                       {t.nav[id]}
                     </a>
                   </li>
@@ -64,7 +64,7 @@ export function Footer({ logo, year }: { logo: SiteImage | null; year: number })
 
             <div className="sm:col-span-2 lg:col-span-1">
               <p className="font-display text-[1.1rem] font-black text-blue">{t.footer.contacts}</p>
-              <ul className="mt-3 grid gap-2.5 text-[15px] font-bold text-ink-soft">
+              <ul className="mt-3 grid gap-2.5 text-[0.9375rem] font-bold text-ink-soft">
                 <li className="flex items-start gap-2">
                   <MapPin className="mt-0.5 h-4.5 w-4.5 shrink-0 text-pink-deep" />
                   {t.contacts.address}
@@ -83,7 +83,7 @@ export function Footer({ logo, year }: { logo: SiteImage | null; year: number })
             </div>
           </div>
 
-          <div className="mt-7 flex flex-col items-center justify-between gap-3 border-t border-blue/15 pt-5 sm:flex-row sm:pr-20 lg:pr-24 text-center text-[13.5px] font-bold text-ink-soft sm:text-left">
+          <div className="mt-7 flex flex-col items-center justify-between gap-3 border-t border-blue/15 pt-5 sm:flex-row sm:pr-20 lg:pr-24 text-center text-[0.84375rem] font-bold text-ink-soft sm:text-left">
             <p>
               © {year} {t.footer.legal}. {t.footer.rights}
             </p>

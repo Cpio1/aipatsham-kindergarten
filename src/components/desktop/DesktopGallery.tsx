@@ -16,7 +16,7 @@ export function DesktopGallery({ images }: { images: SiteImage[] }) {
   const visible = expanded ? images : images.slice(0, INITIAL);
 
   return (
-    <div className="section-pad relative mx-auto hidden max-w-[1160px] px-6 lg:block xl:px-10">
+    <div className="a11y-desktop section-pad relative mx-auto hidden max-w-[72.5rem] px-6 lg:block xl:px-10">
       <SectionHeading eyebrow={t.gallery.eyebrow} title={t.gallery.title} subtitle={t.gallery.subtitle} />
 
       <div className="mt-9">
@@ -24,9 +24,17 @@ export function DesktopGallery({ images }: { images: SiteImage[] }) {
           <GalleryEmpty />
         ) : (
           <>
-            <div className="mx-auto grid max-w-[980px] grid-cols-4 gap-5">
+            {/* Жұп бағандар сәл төмен түсіп, «толқын» композициясын береді */}
+            <div className="mx-auto grid max-w-[61.25rem] grid-cols-4 gap-x-6 gap-y-5 pb-6">
               {visible.map((img, i) => (
-                <GalleryTile key={img.src} image={img} index={i} sizes="(min-width: 1024px) 240px, 1px" onOpen={setOpen} />
+                <GalleryTile
+                  key={img.src}
+                  image={img}
+                  index={i}
+                  sizes="(min-width: 1024px) 240px, 1px"
+                  onOpen={setOpen}
+                  className={i % 2 === 1 ? "translate-y-6" : undefined}
+                />
               ))}
             </div>
             {images.length > INITIAL ? (

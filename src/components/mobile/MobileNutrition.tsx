@@ -19,7 +19,7 @@ export function MobileNutrition() {
   const { t } = useLang();
 
   return (
-    <div className="section-pad relative mx-auto max-w-xl px-4 sm:px-6 lg:hidden">
+    <div className="a11y-mobile section-pad relative mx-auto max-w-xl px-4 sm:px-6 lg:hidden">
       <SectionHeading eyebrow={t.nutrition.eyebrow} title={t.nutrition.title} subtitle={t.nutrition.subtitle} />
 
       <ol className="relative mt-7 grid gap-2.5 pl-1">
@@ -42,10 +42,10 @@ export function MobileNutrition() {
               </span>
               <div className={cn("card-soft min-w-0 flex-1 px-4 py-3", tone.card)}>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-[12px] font-black text-pink-deep">0{i + 1}</span>
+                  <span className="text-[0.75rem] font-black text-pink-deep">0{i + 1}</span>
                   <h3 className="font-display text-[1.05rem] leading-tight font-black text-blue">{meal.title}</h3>
                 </div>
-                <p className="mt-0.5 text-[13.5px] leading-snug font-semibold text-ink-soft">{meal.text}</p>
+                <p className="mt-0.5 text-[0.84375rem] leading-snug font-semibold text-ink-soft">{meal.text}</p>
               </div>
             </Reveal>
           );
@@ -53,7 +53,7 @@ export function MobileNutrition() {
       </ol>
 
       <Reveal className="mt-6">
-        <p className="flex items-start gap-2 card-soft rounded-[20px] bg-white/85 px-4 py-3 text-[13.5px] font-bold text-ink-soft">
+        <p className="flex items-start gap-2 card-soft rounded-[20px] bg-white/85 px-4 py-3 text-[0.84375rem] font-bold text-ink-soft">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue" />
           {t.nutrition.note}
         </p>

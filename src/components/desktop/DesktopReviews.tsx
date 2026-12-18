@@ -23,7 +23,7 @@ export function DesktopReviews() {
     "grid h-11 w-11 place-items-center rounded-full bg-white text-blue shadow-soft ring-1 ring-blue/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue hover:text-white disabled:pointer-events-none disabled:opacity-40";
 
   return (
-    <div className="section-pad mx-auto hidden max-w-[1180px] px-6 lg:block xl:px-10">
+    <div className="a11y-desktop section-pad mx-auto hidden max-w-[73.75rem] px-6 lg:block xl:px-10">
       <SectionHeading eyebrow={t.reviews.eyebrow} title={t.reviews.title} subtitle={t.reviews.subtitle} />
       {hasSample ? <ReviewsSampleNote className="mt-4" /> : null}
 

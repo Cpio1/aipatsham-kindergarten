@@ -49,7 +49,7 @@ export function MobileClubs() {
   };
 
   return (
-    <div className="section-pad mx-auto max-w-xl lg:hidden">
+    <div className="a11y-mobile section-pad mx-auto max-w-xl lg:hidden">
       <div className="px-4 sm:px-6">
         <SectionHeading eyebrow={t.clubs.eyebrow} title={t.clubs.title} subtitle={t.clubs.subtitle} />
       </div>
@@ -67,7 +67,7 @@ export function MobileClubs() {
               <li
                 key={club.title}
                 className={cn(
-                  "relative w-[78%] max-w-[290px] card-soft shrink-0 snap-center overflow-hidden p-5",
+                  "relative w-[78%] max-w-[18.125rem] card-soft shrink-0 snap-center overflow-hidden p-5",
                   shapes[i % shapes.length],
                   tone.card,
                 )}
@@ -76,13 +76,13 @@ export function MobileClubs() {
                 <span className={cn("blob-a relative grid h-12 w-12 place-items-center", tone.icon)}>
                   <Icon className="h-6 w-6" strokeWidth={1.8} />
                 </span>
-                <span className={cn("relative mt-5 block text-[12px] font-black tracking-[0.2em]", tone.num)}>
+                <span className={cn("relative mt-5 block text-[0.75rem] font-black tracking-[0.2em]", tone.num)}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className={cn("font-display relative mt-0.5 text-[1.25rem] leading-tight font-black", tone.title)}>
                   {club.title}
                 </h3>
-                <p className={cn("relative mt-1.5 text-[14px] leading-snug font-semibold", tone.text)}>{club.text}</p>
+                <p className={cn("relative mt-1.5 text-[0.875rem] leading-snug font-semibold", tone.text)}>{club.text}</p>
               </li>
             );
           })}
@@ -108,7 +108,7 @@ export function MobileClubs() {
               </button>
             ))}
           </div>
-          <span className="inline-flex items-center gap-1 text-[12.5px] font-bold text-ink-soft">
+          <span className="inline-flex items-center gap-1 text-[0.78125rem] font-bold text-ink-soft">
             {t.clubs.swipeHint}
             <ChevronsRight className="h-4 w-4 text-pink-deep" />
           </span>

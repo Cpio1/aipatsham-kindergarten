@@ -56,7 +56,7 @@ export function MobileHeader({ logo }: { logo: SiteImage | null }) {
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 lg:hidden">
+    <header className="a11y-mobile fixed inset-x-0 top-0 z-50 lg:hidden">
       <div
         className={cn(
           "relative z-20 transition-all duration-300",
@@ -69,7 +69,7 @@ export function MobileHeader({ logo }: { logo: SiteImage | null }) {
               logo={logo}
               className="gap-1.5 min-[390px]:gap-2.5"
               markClassName="h-8 w-8 min-[360px]:h-9 min-[360px]:w-9 min-[390px]:h-10 min-[390px]:w-10"
-              textClassName="text-[0.95rem] min-[360px]:text-[1.08rem] min-[390px]:text-[1.3rem]"
+              textClassName="text-[15px] min-[360px]:text-[17px] min-[390px]:text-[21px]"
             />
           </a>
           <LangSwitch id="mobile" className="shrink-0 [&_button]:h-7 [&_button]:px-2 [&_button]:text-[12px] min-[360px]:[&_button]:px-2.5" />
@@ -136,7 +136,7 @@ export function MobileHeader({ logo }: { logo: SiteImage | null }) {
                       onClick={go(id)}
                       aria-current={active === id ? "true" : undefined}
                       className={cn(
-                        "flex min-h-12 items-center gap-3 rounded-2xl px-4 py-2.5 text-[16px] font-extrabold transition-colors",
+                        "flex min-h-12 items-center gap-3 rounded-2xl px-4 py-2.5 text-[1rem] font-extrabold transition-colors",
                         active === id ? "bg-blue-soft text-blue" : "text-ink active:bg-pink-soft",
                       )}
                     >
@@ -152,18 +152,18 @@ export function MobileHeader({ logo }: { logo: SiteImage | null }) {
                   href={site.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#25D366] text-[15px] font-extrabold text-white"
+                  className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-[#25D366] text-[0.9375rem] font-extrabold text-white"
                 >
                   <WhatsAppIcon className="h-5 w-5" /> WhatsApp
                 </a>
                 <a
                   href={site.phone.tel}
-                  className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-blue text-[15px] font-extrabold text-white"
+                  className="flex h-12 items-center justify-center gap-2 rounded-2xl bg-blue text-[0.9375rem] font-extrabold text-white"
                 >
                   <Phone className="h-5 w-5" /> {t.contacts.call}
                 </a>
               </div>
-              <div className="mt-3 grid gap-2 rounded-2xl bg-pink-soft px-4 py-3 text-[14px] font-bold text-ink-soft">
+              <div className="mt-3 grid gap-2 rounded-2xl bg-pink-soft px-4 py-3 text-[0.875rem] font-bold text-ink-soft">
                 <span className="flex items-start gap-2">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-pink-deep" /> {t.contacts.address}
                 </span>

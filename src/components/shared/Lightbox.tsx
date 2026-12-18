@@ -74,7 +74,7 @@ export function Lightbox({ images, index, onClose, onChange }: Props) {
           }}
         >
           <div className="flex shrink-0 items-center justify-between px-4 pt-4 sm:px-6" onClick={(e) => e.stopPropagation()}>
-            <span className="rounded-full bg-white/10 px-3.5 py-1.5 text-[14px] font-extrabold text-white">
+            <span className="rounded-full bg-white/10 px-3.5 py-1.5 text-[0.875rem] font-extrabold text-white">
               {index + 1} / {total}
             </span>
             <button

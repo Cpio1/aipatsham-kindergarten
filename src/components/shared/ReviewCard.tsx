@@ -49,13 +49,13 @@ export function ReviewCard({ review, index, className }: { review: Review; index
           ))}
         </div>
         {review.sample ? (
-          <span className="rounded-full bg-pink-soft px-2.5 py-0.5 text-[11.5px] font-black tracking-wide text-pink-deep uppercase">
+          <span className="rounded-full bg-pink-soft px-2.5 py-0.5 text-[0.71875rem] font-black tracking-wide text-pink-deep uppercase">
             {t.reviews.sampleBadge}
           </span>
         ) : null}
       </div>
 
-      <blockquote className="relative mt-4 flex-1 text-[14.5px] leading-relaxed font-semibold text-ink lg:text-[15px]">
+      <blockquote className="relative mt-4 flex-1 text-[0.90625rem] leading-relaxed font-semibold text-ink lg:text-[0.9375rem]">
         <p>{review.text[lang]}</p>
       </blockquote>
 
@@ -65,15 +65,15 @@ export function ReviewCard({ review, index, className }: { review: Review; index
         <span
           aria-hidden="true"
           className={cn(
-            "grid h-11 w-11 shrink-0 place-items-center rounded-full text-[17px] font-black shadow-soft ring-[3px] ring-white",
+            "grid h-11 w-11 shrink-0 place-items-center rounded-full text-[1.0625rem] font-black shadow-soft ring-[3px] ring-white",
             avatarTones[index % avatarTones.length],
           )}
         >
           {initial}
         </span>
         <span className="min-w-0">
-          <span className="block text-[15px] leading-tight font-black text-blue">{review.name}</span>
-          <span className="mt-0.5 block text-[13px] leading-tight font-bold text-ink-soft">{review.child[lang]}</span>
+          <span className="block text-[0.9375rem] leading-tight font-black text-blue">{review.name}</span>
+          <span className="mt-0.5 block text-[0.8125rem] leading-tight font-bold text-ink-soft">{review.child[lang]}</span>
         </span>
       </figcaption>
     </figure>
@@ -86,7 +86,7 @@ export function ReviewsSampleNote({ className }: { className?: string }) {
   return (
     <p
       className={cn(
-        "mx-auto max-w-xl rounded-full bg-white/70 px-4 py-1.5 text-center text-[12.5px] leading-snug font-bold text-ink-soft ring-1 ring-blue/10",
+        "mx-auto max-w-xl rounded-full bg-white/70 px-4 py-1.5 text-center text-[0.78125rem] leading-snug font-bold text-ink-soft ring-1 ring-blue/10",
         className,
       )}
     >
