@@ -11,9 +11,6 @@ import {
   Palette,
   Soup,
   Sparkles,
-  Sun,
-  Moon,
-  Star,
   UtensilsCrossed,
   Footprints,
   Users,
@@ -23,6 +20,8 @@ import {
   Shapes,
   Shovel,
   Sprout,
+  Egg,
+  Bird,
   Backpack,
   CalendarHeart,
   Gem,
@@ -67,8 +66,8 @@ export const adaptationIcons: LucideIcon[] = [Rabbit, Turtle, Snail];
 export const leaveHomeIcons: LucideIcon[] = [Gem, Coins, Scissors, Pill, Smartphone, Candy];
 /** Күнделікті ережелер */
 export const dailyRuleIcons: LucideIcon[] = [AlarmClock, BedDouble, Shirt, Thermometer, MessageCircleHeart, HandHeart];
-/** Топтар */
-export const groupIcons: LucideIcon[] = [Sun, Star, Moon];
+/** Топтар: Балапан (жұмыртқадан шыққан балапан), Балдырған (өскін), Қарлығаш (құс) */
+export const groupIcons: LucideIcon[] = [Egg, Sprout, Bird];
 /** Hero статистикасы */
 export const statIcons: LucideIcon[] = [Baby, Users, UtensilsCrossed];
 

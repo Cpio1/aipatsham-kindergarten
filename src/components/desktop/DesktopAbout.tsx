@@ -21,6 +21,7 @@ const groupStyles = [
     shape: "wave",
     icon: "bg-blue text-white blob-a",
     num: "text-blue/10",
+    age: "bg-blue-soft text-blue",
     dot: "bg-blue",
   },
   {
@@ -29,6 +30,7 @@ const groupStyles = [
     shape: "cloud",
     icon: "bg-pink-deep text-white blob-b",
     num: "text-pink/20",
+    age: "bg-pink-soft text-pink-deep",
     dot: "bg-pink-deep",
   },
   {
@@ -36,7 +38,8 @@ const groupStyles = [
     card: "bg-gradient-to-br from-blue-soft via-white to-pink-soft rounded-[50%_50%_40px_40px/120px_120px_40px_40px]",
     shape: "arch",
     icon: "bg-sun text-ink blob-c",
-    num: "text-blue/10",
+    num: "text-sun/30",
+    age: "bg-[#FFF1CC] text-ink",
     dot: "bg-sun",
   },
 ];
@@ -129,13 +132,13 @@ export function DesktopAbout({ image }: { image: SiteImage | null }) {
           </Reveal>
 
           <ul className="mt-8 grid grid-cols-3 gap-5 xl:gap-6">
-            {[1, 2, 3].map((n, i) => {
-              const s = groupStyles[i];
+            {t.about.groups.map((g, i) => {
+              const s = groupStyles[i % groupStyles.length];
               const Icon = groupIcons[i];
               return (
                 <Reveal
                   as="li"
-                  key={n}
+                  key={g.name}
                   delay={0.12 * i}
                   className={cn("relative drop-shadow-[0_18px_22px_rgb(43_95_232/0.16)]", i === 1 && "lg:translate-y-5")}
                 >
@@ -149,12 +152,14 @@ export function DesktopAbout({ image }: { image: SiteImage | null }) {
                       s.shape === "arch" && "pt-10 xl:pt-11",
                     )}
                   >
-                    <span
+                    <Icon
                       aria-hidden="true"
-                      className={cn("font-display absolute -top-4 right-4 text-[6.875rem] leading-none font-black", s.num)}
-                    >
-                      {n}
-                    </span>
+                      strokeWidth={1.3}
+                      className={cn(
+                        "absolute -right-3 -bottom-4 h-28 w-28 transition-transform duration-700 group-hover:-rotate-12 group-hover:scale-110",
+                        s.num,
+                      )}
+                    />
                     <span
                       className={cn(
                         "relative grid h-13 w-13 place-items-center shadow-soft transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6",
@@ -163,7 +168,13 @@ export function DesktopAbout({ image }: { image: SiteImage | null }) {
                     >
                       <Icon className="h-6 w-6" />
                     </span>
-                    <h4 className="font-display relative mt-4 text-[1.45rem] font-black text-blue">{t.about.groupName(n)}</h4>
+                    <h4 className="font-display relative mt-4 text-[1.75rem] leading-tight font-black text-blue xl:text-[1.9rem]">
+                      {g.name}
+                    </h4>
+                    <span className={cn("relative mt-1.5 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[0.875rem] font-black", s.age)}>
+                      <span aria-hidden="true" className={cn("h-2 w-2 rounded-full", s.dot)} />
+                      {g.age}
+                    </span>
                     <ul className="relative mt-3 grid gap-2">
                       {t.about.groupPoints.map((p) => (
                         <li key={p} className="flex items-center gap-2.5 text-[0.90625rem] font-bold text-ink">

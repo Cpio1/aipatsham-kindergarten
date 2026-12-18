@@ -47,7 +47,8 @@ export type Dictionary = {
     photoAlt: string;
     groupsTitle: string;
     groupsIntro: string;
-    groupName: (n: number) => string;
+    /** Топтар: атауы (екі тілде де қазақша) және балалардың жасы */
+    groups: { name: string; age: string }[];
     groupPoints: string[];
     groupsNote: string;
     groupsCall: string;
@@ -159,6 +160,7 @@ const kk: Dictionary = {
     clubs: "Үйірмелер",
     parents: "Ата-аналарға",
     gallery: "Галерея",
+    reviews: "Пікірлер",
     documents: "Құжаттар",
     contacts: "Байланыс",
   },
@@ -229,7 +231,11 @@ const kk: Dictionary = {
     photoAlt: "Smart Korkem балабақшасындағы балалар",
     groupsTitle: "Біздің топтар",
     groupsIntro: "Балабақшада 1 жастан 7 жасқа дейінгі балаларға арналған 3 топ жұмыс істейді.",
-    groupName: (n) => `${n}-топ`,
+    groups: [
+      { name: "Балапан", age: "2–3 жас" },
+      { name: "Балдырған", age: "3–4 жас" },
+      { name: "Қарлығаш", age: "5–6 жас" },
+    ],
     groupPoints: ["Қазақ тілінде тәрбие", "Шығармашылық сабақтар", "5 мезгіл тамақтану"],
     groupsNote: "Топтар туралы толық ақпаратты телефон арқылы біле аласыз.",
     groupsCall: "Қоңырау шалу",
@@ -462,6 +468,7 @@ const ru: Dictionary = {
     clubs: "Кружки",
     parents: "Родителям",
     gallery: "Галерея",
+    reviews: "Отзывы",
     documents: "Документы",
     contacts: "Контакты",
   },
@@ -532,7 +539,11 @@ const ru: Dictionary = {
     photoAlt: "Дети в детском саду Smart Korkem",
     groupsTitle: "Наши группы",
     groupsIntro: "В детском саду работают 3 группы для детей от 1 до 7 лет.",
-    groupName: (n) => `Группа ${n}`,
+    groups: [
+      { name: "Балапан", age: "2–3 года" },
+      { name: "Балдырған", age: "3–4 года" },
+      { name: "Қарлығаш", age: "5–6 лет" },
+    ],
     groupPoints: ["Воспитание на казахском", "Творческие занятия", "5-разовое питание"],
     groupsNote: "Подробную информацию о группах можно узнать по телефону.",
     groupsCall: "Позвонить",

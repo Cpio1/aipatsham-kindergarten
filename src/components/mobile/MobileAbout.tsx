@@ -16,12 +16,14 @@ import { cn } from "@/lib/cn";
 
 const groupTone = [
   // Desktop-тағыдай үш түрлі силуэт: толқынды үсті, бұлт бөрікшелері, арка
-  { card: "bg-gradient-to-br from-white to-blue-soft rounded-[0_0_32px_32px] pt-7", icon: "bg-blue text-white", num: "text-blue/15" },
-  { card: "bg-gradient-to-br from-white to-pink-soft rounded-[36px]", icon: "bg-pink-deep text-white", num: "text-pink/25" },
+  { card: "bg-gradient-to-br from-white to-blue-soft rounded-[0_0_32px_32px] pt-7", icon: "bg-blue text-white", num: "text-blue/15", age: "bg-blue-soft text-blue", dot: "bg-blue" },
+  { card: "bg-gradient-to-br from-white to-pink-soft rounded-[36px]", icon: "bg-pink-deep text-white", num: "text-pink/25", age: "bg-pink-soft text-pink-deep", dot: "bg-pink-deep" },
   {
     card: "bg-gradient-to-r from-blue-soft via-white to-pink-soft rounded-[50%_50%_32px_32px/64px_64px_32px_32px] pt-7",
     icon: "bg-sun text-ink",
-    num: "text-blue/15",
+    num: "text-sun/35",
+    age: "bg-[#FFF1CC] text-ink",
+    dot: "bg-sun",
   },
 ];
 
@@ -84,11 +86,11 @@ export function MobileAbout({ image }: { image: SiteImage | null }) {
       </Reveal>
 
       <ul className="mt-5 grid gap-3">
-        {[1, 2, 3].map((n, i) => {
-          const tone = groupTone[i];
+        {t.about.groups.map((g, i) => {
+          const tone = groupTone[i % groupTone.length];
           const Icon = groupIcons[i];
           return (
-            <Reveal as="li" key={n} delay={0.06 * i} className={cn("relative drop-shadow-[0_14px_18px_rgb(43_95_232/0.16)]", i === 1 && "mt-4")}>
+            <Reveal as="li" key={g.name} delay={0.06 * i} className={cn("relative drop-shadow-[0_14px_18px_rgb(43_95_232/0.16)]", i === 1 && "mt-4")}>
               {i === 1 ? (
                 <div aria-hidden="true" className="pointer-events-none absolute -top-4 left-8 flex items-end">
                   <span className="h-7 w-7 rounded-full bg-white" />
@@ -97,17 +99,18 @@ export function MobileAbout({ image }: { image: SiteImage | null }) {
                 </div>
               ) : null}
               <div style={i === 0 ? clip("waveTop") : undefined} className={cn("relative overflow-hidden p-4", tone.card)}>
-              <span
-                aria-hidden="true"
-                className={cn("font-display absolute -top-2 right-3 text-[4.5rem] leading-none font-black", tone.num)}
-              >
-                {n}
-              </span>
+              <Icon aria-hidden="true" strokeWidth={1.3} className={cn("absolute -right-2 -bottom-3 h-20 w-20", tone.num)} />
               <div className="relative flex items-center gap-3.5">
-                <span className={cn("blob-b grid h-11 w-11 shrink-0 place-items-center", tone.icon)}>
-                  <Icon className="h-5 w-5" />
+                <span className={cn("blob-b grid h-12 w-12 shrink-0 place-items-center shadow-soft", tone.icon)}>
+                  <Icon className="h-6 w-6" />
                 </span>
-                <h4 className="font-display text-[1.25rem] font-black text-blue">{t.about.groupName(n)}</h4>
+                <div className="min-w-0">
+                  <h4 className="font-display text-[1.4rem] leading-tight font-black text-blue">{g.name}</h4>
+                  <span className={cn("mt-0.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[0.8125rem] font-black", tone.age)}>
+                    <span aria-hidden="true" className={cn("h-1.5 w-1.5 rounded-full", tone.dot)} />
+                    {g.age}
+                  </span>
+                </div>
               </div>
               <ul className="relative mt-3 flex flex-wrap gap-1.5">
                 {t.about.groupPoints.map((p) => (
