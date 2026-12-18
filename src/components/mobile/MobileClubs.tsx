@@ -14,7 +14,6 @@ const shapes = [
   "rounded-[14px_40px_40px_40px]",
   "rounded-[40px_14px_40px_40px]",
   "rounded-[40px_40px_14px_40px]",
-  "rounded-[40px_40px_40px_14px]",
 ];
 
 export function MobileClubs() {
@@ -62,14 +61,14 @@ export function MobileClubs() {
           aria-label={t.clubs.title}
         >
           {t.clubs.items.map((club, i) => {
-            const Icon = clubIcons[i];
-            const tone = clubTones[i];
+            const Icon = clubIcons[i % clubIcons.length];
+            const tone = clubTones[i % clubTones.length];
             return (
               <li
                 key={club.title}
                 className={cn(
                   "relative w-[78%] max-w-[290px] card-soft shrink-0 snap-center overflow-hidden p-5",
-                  shapes[i],
+                  shapes[i % shapes.length],
                   tone.card,
                 )}
               >
@@ -77,7 +76,9 @@ export function MobileClubs() {
                 <span className={cn("blob-a relative grid h-12 w-12 place-items-center", tone.icon)}>
                   <Icon className="h-6 w-6" strokeWidth={1.8} />
                 </span>
-                <span className={cn("relative mt-5 block text-[12px] font-black tracking-[0.2em]", tone.num)}>0{i + 1}</span>
+                <span className={cn("relative mt-5 block text-[12px] font-black tracking-[0.2em]", tone.num)}>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <h3 className={cn("font-display relative mt-0.5 text-[1.25rem] leading-tight font-black", tone.title)}>
                   {club.title}
                 </h3>
@@ -88,7 +89,7 @@ export function MobileClubs() {
         </ul>
 
         <div className="flex items-center justify-center gap-3 px-4">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center">
             {t.clubs.items.map((club, i) => (
               <button
                 key={club.title}
@@ -96,12 +97,12 @@ export function MobileClubs() {
                 onClick={() => goTo(i)}
                 aria-label={club.title}
                 aria-current={index === i ? "true" : undefined}
-                className="grid h-8 min-w-6 place-items-center px-0.5"
+                className="grid h-8 min-w-5 place-items-center px-0.5"
               >
                 <span
                   className={cn(
-                    "block h-2.5 rounded-full transition-all duration-300",
-                    index === i ? "w-7 bg-blue" : "w-2.5 bg-blue/20",
+                    "block h-2 rounded-full transition-all duration-300",
+                    index === i ? "w-6 bg-blue" : "w-2 bg-blue/20",
                   )}
                 />
               </button>

@@ -13,7 +13,7 @@ import { WhatsAppIcon } from "@/components/shared/BrandIcons";
 import { StarShape } from "@/components/shared/Decor";
 import { cn } from "@/lib/cn";
 
-const dotColors = ["bg-blue", "bg-pink", "bg-sun", "bg-blue", "bg-pink", "bg-sun"];
+const dotColors = ["bg-blue", "bg-pink", "bg-sun", "bg-rose", "bg-blue", "bg-pink", "bg-sun"];
 
 export function MobileHeader({ logo }: { logo: SiteImage | null }) {
   const { t } = useLang();

@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
 type Kind = "cloud" | "star" | "sparkle" | "flower" | "moon" | "ring" | "circle" | "blob" | "dots" | "glow";
 type Item = [Kind, string];
 
-export type SectionVariant = "about" | "nutrition" | "clubs" | "gallery" | "documents" | "contacts" | "footer";
+export type SectionVariant = "about" | "nutrition" | "clubs" | "parents" | "gallery" | "reviews" | "documents" | "contacts" | "footer";
 
 type WaveSpec = {
   /** Келесі секцияның жоғарғы түсі */
@@ -78,6 +78,23 @@ const configs: Record<SectionVariant, Config> = {
       ["star", "animate-twinkle bottom-[10%] left-2 h-3 w-3 text-blue/40"],
     ],
   },
+  // Ата-аналарға — көгілдірден нәзік қызғылтқа, шеттерде бұлт пен гүл
+  parents: {
+    wave: { front: "#E4F3FF", back: "rgb(255 198 229 / 0.85)", shape: 1 },
+    desktop: [
+      ["glow", "top-[18%] -right-24 h-80 w-80 bg-[radial-gradient(closest-side,#FFC6E5,transparent)]"],
+      ["glow", "bottom-[8%] -left-24 h-72 w-72 bg-[radial-gradient(closest-side,#A9DBFF,transparent)] [animation-delay:-4s]"],
+      ["cloud", "animate-drift top-[7%] left-[4%] w-16 text-white"],
+      ["sparkle", "animate-twinkle top-[38%] right-[2.5%] h-4 w-4 text-rose/60"],
+      ["flower", "animate-float-slow bottom-[14%] right-[2.5%] h-6 w-6 text-blush"],
+      ["ring", "top-[60%] left-[1.5%] h-10 w-10 border-blue/15"],
+    ],
+    mobile: [
+      ["cloud", "animate-drift top-3 left-1 w-10 text-white"],
+      ["sparkle", "animate-twinkle top-[30%] right-1.5 h-3 w-3 text-rose/60"],
+      ["circle", "bottom-[10%] -left-5 h-14 w-14 bg-blush/50"],
+    ],
+  },
   // Галерея — көгілдір-ақ
   gallery: {
     wave: { front: "#FFF2F8", back: "rgb(197 232 255 / 0.9)", shape: 0 },
@@ -91,6 +108,21 @@ const configs: Record<SectionVariant, Config> = {
     mobile: [
       ["cloud", "animate-drift-slow top-4 right-1 w-10 text-sky-light"],
       ["sparkle", "animate-twinkle bottom-[12%] left-2 h-3 w-3 text-rose/60"],
+    ],
+  },
+  // Пікірлер — нәзік қызғылттан көгілдірге, шеттерде жұлдыз бен бұлт
+  reviews: {
+    wave: { front: "#FFF2F8", back: "rgb(169 219 255 / 0.7)", shape: 2 },
+    desktop: [
+      ["glow", "top-[16%] -left-20 h-72 w-72 bg-[radial-gradient(closest-side,#FFC6E5,transparent)]"],
+      ["glow", "bottom-[10%] -right-20 h-72 w-72 bg-[radial-gradient(closest-side,#A9DBFF,transparent)] [animation-delay:-3s]"],
+      ["cloud", "animate-drift-slow top-[10%] right-[5%] w-16 text-white"],
+      ["star", "animate-twinkle top-[40%] left-[2.5%] h-4 w-4 text-sun"],
+      ["sparkle", "animate-twinkle bottom-[20%] right-[3%] h-4 w-4 text-rose/50 [animation-delay:1s]"],
+    ],
+    mobile: [
+      ["star", "animate-twinkle top-4 right-3 h-3 w-3 text-sun"],
+      ["circle", "bottom-[12%] -right-5 h-12 w-12 bg-sky/40"],
     ],
   },
   // Құжаттар — нәзік қызғылт-ақ

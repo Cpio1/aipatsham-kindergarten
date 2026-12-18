@@ -13,12 +13,19 @@ export function SectionHeading({
   eyebrow?: string;
   title: string;
   subtitle?: string;
-  align?: "center" | "left";
+  /** `responsive` — мобильдіде ортада, lg+ сол жақта */
+  align?: "center" | "left" | "responsive";
   tone?: "blue" | "pink";
   className?: string;
 }) {
   return (
-    <Reveal className={cn(align === "center" ? "mx-auto text-center" : "text-left", "max-w-2xl", className)}>
+    <Reveal
+      className={cn(
+        align === "center" ? "mx-auto text-center" : align === "responsive" ? "mx-auto text-center lg:mx-0 lg:text-left" : "text-left",
+        "max-w-2xl",
+        className,
+      )}
+    >
       {eyebrow ? (
         <span
           className={cn(
@@ -34,7 +41,10 @@ export function SectionHeading({
         {title}
       </h2>
       <SquiggleLine
-        className={cn("mt-2.5 h-2.5 w-20 text-pink lg:mt-3 lg:w-24", align === "center" ? "mx-auto" : "")}
+        className={cn(
+          "mt-2.5 h-2.5 w-20 text-pink lg:mt-3 lg:w-24",
+          align === "center" ? "mx-auto" : align === "responsive" ? "mx-auto lg:mx-0" : "",
+        )}
       />
       {subtitle ? (
         <p className="mt-3 text-[15px] leading-relaxed font-semibold text-pretty text-ink-soft lg:text-[16.5px]">

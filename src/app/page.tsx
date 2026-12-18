@@ -13,7 +13,10 @@ import { MobileNutrition } from "@/components/mobile/MobileNutrition";
 import { MobileClubs } from "@/components/mobile/MobileClubs";
 import { MobileGallery } from "@/components/mobile/MobileGallery";
 import { MobileContacts } from "@/components/mobile/MobileContacts";
+import { DesktopReviews } from "@/components/desktop/DesktopReviews";
+import { MobileReviews } from "@/components/mobile/MobileReviews";
 import { Documents } from "@/components/shared/Documents";
+import { ParentsSection } from "@/components/shared/ParentsSection";
 import { Footer } from "@/components/shared/Footer";
 import { FloatingWhatsApp } from "@/components/shared/FloatingWhatsApp";
 import { SectionBackground } from "@/components/shared/SectionBackground";
@@ -61,10 +64,21 @@ export default function Home() {
           <MobileClubs />
         </section>
 
+        <section id="parents" className="relative isolate">
+          <SectionBackground variant="parents" />
+          <ParentsSection />
+        </section>
+
         <section id="gallery" className="relative isolate">
           <SectionBackground variant="gallery" />
           <DesktopGallery images={images.gallery} />
           <MobileGallery images={images.gallery} />
+        </section>
+
+        <section id="reviews" className="relative isolate">
+          <SectionBackground variant="reviews" />
+          <DesktopReviews />
+          <MobileReviews />
         </section>
 
         <section id="documents" className="relative isolate">

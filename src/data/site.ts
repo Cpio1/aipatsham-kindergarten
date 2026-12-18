@@ -45,6 +45,7 @@ export type SectionId =
   | "about"
   | "nutrition"
   | "clubs"
+  | "parents"
   | "gallery"
   | "documents"
   | "contacts";
@@ -54,6 +55,7 @@ export const sectionIds: SectionId[] = [
   "about",
   "nutrition",
   "clubs",
+  "parents",
   "gallery",
   "documents",
   "contacts",

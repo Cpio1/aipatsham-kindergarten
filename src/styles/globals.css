@@ -39,6 +39,19 @@
   --animate-glow: glow 9s ease-in-out infinite;
   --animate-sway: sway 16s ease-in-out infinite alternate;
   --animate-sway-slow: sway 24s ease-in-out infinite alternate;
+  /* Ата-аналарға: қойындылар мен нұсқалардың жұмсақ ауысуы */
+  --animate-panel-in: panel-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
 
   @keyframes drift {
     from {
@@ -186,10 +199,21 @@ section[id] {
     radial-gradient(70% 25% at 0% 30%, rgb(169 219 255 / 0.5), transparent 70%),
     linear-gradient(180deg, #ffeaf5 0%, #ffe3f2 50%, #fff2f8 100%);
 }
+.sky-parents {
+  background:
+    radial-gradient(80% 18% at 0% 35%, rgb(255 198 229 / 0.55), transparent 70%),
+    radial-gradient(80% 18% at 100% 75%, rgb(169 219 255 / 0.5), transparent 70%),
+    linear-gradient(180deg, #e4f3ff 0%, #eef7ff 24%, #fff1f8 62%, #fde9f4 100%);
+}
 .sky-gallery {
   background:
     radial-gradient(70% 22% at 100% 60%, rgb(197 232 255 / 0.7), transparent 70%),
     linear-gradient(180deg, #e4f3ff 0%, #f4faff 45%, #dcefff 100%);
+}
+.sky-reviews {
+  background:
+    radial-gradient(80% 20% at 100% 40%, rgb(197 232 255 / 0.6), transparent 70%),
+    linear-gradient(180deg, #fff2f8 0%, #fff7fb 35%, #eaf5ff 100%);
 }
 .sky-documents {
   background:
@@ -226,11 +250,23 @@ section[id] {
       radial-gradient(30% 50% at 100% 80%, rgb(197 232 255 / 0.6), transparent 70%),
       linear-gradient(180deg, #ffeaf5 0%, #ffe3f2 50%, #fff2f8 100%);
   }
+  .sky-parents {
+    background:
+      radial-gradient(30% 50% at 0% 30%, rgb(255 198 229 / 0.55), transparent 70%),
+      radial-gradient(30% 50% at 100% 70%, rgb(169 219 255 / 0.5), transparent 70%),
+      linear-gradient(180deg, #e4f3ff 0%, #eef7ff 22%, #fff1f8 64%, #fde9f4 100%);
+  }
   .sky-gallery {
     background:
       radial-gradient(30% 45% at 0% 20%, rgb(169 219 255 / 0.4), transparent 70%),
       radial-gradient(30% 45% at 100% 70%, rgb(197 232 255 / 0.7), transparent 70%),
       linear-gradient(180deg, #e4f3ff 0%, #f4faff 45%, #dcefff 100%);
+  }
+  .sky-reviews {
+    background:
+      radial-gradient(30% 50% at 100% 30%, rgb(197 232 255 / 0.6), transparent 70%),
+      radial-gradient(30% 50% at 0% 80%, rgb(255 198 229 / 0.45), transparent 70%),
+      linear-gradient(180deg, #fff2f8 0%, #fff7fb 35%, #eaf5ff 100%);
   }
   .sky-documents {
     background:
@@ -284,6 +320,15 @@ section[id] {
 }
 .blob-c {
   border-radius: 64% 36% 52% 48% / 40% 54% 46% 60%;
+}
+
+/* Тамшы пішіні (Ата-аналарға — ереже белгілері) */
+.drop-shape {
+  border-radius: 50% 50% 50% 14% / 50% 50% 50% 14%;
+}
+/* Бұлт тәрізді жұмсақ ішкі фон (бейімделу сипаттамасы) */
+.cloud-card {
+  border-radius: 40px 56px 40px 48px / 48px 40px 56px 40px;
 }
 
 /* Нүктелі өрнек */
