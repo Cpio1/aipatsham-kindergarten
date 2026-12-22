@@ -51,3 +51,16 @@ src/
 ```
 
 Деплой на Vercel: импортируйте репозиторий, настройки по умолчанию. При желании задайте `NEXT_PUBLIC_SITE_URL` (домен для Open Graph).
+
+## GitHub Pages + собственный домен
+
+Сайт для `https://smartkorkem-kids.edu.kz/` собирается с `GITHUB_PAGES=true` и без `basePath`.
+При наличии собственного домена CSS, JS и фотографии должны загружаться с корня: `/_next/...`, `/gallery/...`.
+Не добавляйте `basePath: '/aipatsham-kindergarten'` для этого домена — иначе ресурсы не загрузятся.
+
+В **Settings → Pages → Custom domain** укажите `smartkorkem-kids.edu.kz`, затем проверьте DNS и состояние сертификата HTTPS.
+При публикации через GitHub Actions домен настраивается в Pages Settings (файл CNAME в репозитории не заменяет эту настройку).
+После успешной выдачи сертификата включите **Enforce HTTPS**.
+
+Workflow `Deploy to GitHub Pages` создаёт статическую сборку; workflow `Build and Typecheck` отдельно проверяет код.
+Обычная сборка для Vercel не меняется.

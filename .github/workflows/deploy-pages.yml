@@ -22,7 +22,7 @@ jobs:
     env:
       GITHUB_PAGES: "true"
       NEXT_TELEMETRY_DISABLED: "1"
-      NEXT_PUBLIC_SITE_URL: "https://cpio1.github.io/aipatsham-kindergarten"
+      NEXT_PUBLIC_SITE_URL: "https://smartkorkem-kids.edu.kz"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
 
-// GitHub Pages uses a static export under /aipatsham-kindergarten.
-// Regular builds (including Vercel) keep the existing Next.js behavior.
+// GitHub Pages publishes to the root of the custom domain smartkorkem-kids.edu.kz.
+// Do not use a repository basePath for that domain; keep Vercel unaffected.
 const githubPages = process.env.GITHUB_PAGES === "true";
 
 const nextConfig: NextConfig = {
-  ...(githubPages ? { output: "export" as const, basePath: "/aipatsham-kindergarten", trailingSlash: true } : {}),
+  ...(githubPages ? { output: "export" as const, trailingSlash: true } : {}),
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
