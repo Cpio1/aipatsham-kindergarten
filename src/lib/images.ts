@@ -125,7 +125,8 @@ function toImage(dir: string, file: string, urlPrefix: string): SiteImage | null
   try {
     const size = readSize(fs.readFileSync(path.join(dir, file)));
     if (!size || !size.width || !size.height) return null;
-    return { src: `${urlPrefix}/${encodeURIComponent(file)}`, ...size };
+    const basePath = process.env.GITHUB_PAGES === "true" ? "/aipatsham-kindergarten" : "";
+    return { src: `${basePath}${urlPrefix}/${encodeURIComponent(file)}`, ...size };
   } catch {
     return null;
   }
